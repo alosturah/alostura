@@ -313,7 +313,7 @@ const CATS={
    {id:'ward',label:'الدولاب',kind:'one',per:'م²',opts:[['بدون دولاب',0,'perM'],['دولاب كله خشب',500,'perM'],['دولاب نص خشب ونص زجاج',550,'perM'],['دولاب كله زجاج',600,'perM']],def:1},
    {id:'doors',label:'عدد درف الدولاب',kind:'range',min:1,max:16,step:1,val:6,unit:'درفة',ceil:true,area:0.40*2.40,show:s=>s.ward>0},
    {id:'kom',label:'الكومودينو',kind:'one',opts:[['بدون كومودينو',0,'add'],['كومودينو واحد',250,'add'],['كومودينو 2',500,'add']]},
-   {id:'ex',label:'إضافات اختيارية',kind:'many',opts:[['تسريحة',900],['شفنيرة',800],['ظهر سرير كابتونيه',1200],['إضاءة LED',150,{fn:s=>s.ward>0&&Math.ceil(s.doors)>=8?200:150,note:'+150 ريال، و200 للدولاب 8 درف وفوق'}]]}
+   {id:'ex',label:'إضافات اختيارية',kind:'many',opts:[['تسريحة',900],['شفنيرة',800],['ظهر سرير كابتونيه',1200],['إضاءة LED',150]]}
   ]},
  ward:{name:'دولاب',desc:'حدد عدد الدرف ونوع الأبواب. الحساب بالمتر المربع: الدرفة عرضها 40 سم والارتفاع 240 سم.',
   icon:'<rect x="10" y="2" width="52" height="50" rx="3" fill="currentColor"/><line x1="36" y1="6" x2="36" y2="48" stroke="var(--bg)" stroke-width="2"/><rect x="30" y="22" width="2.5" height="10" rx="1" fill="var(--bg)"/><rect x="39.5" y="22" width="2.5" height="10" rx="1" fill="var(--bg)"/>',
@@ -321,7 +321,7 @@ const CATS={
    /* المساحة = عدد الدرف (يُقرّب لفوق) × 0.40 م × 2.40 م */
    {id:'w',label:'عدد الدرف',kind:'range',min:1,max:16,step:1,val:6,unit:'درفة',ceil:true,area:0.40*2.40},
    {id:'mat',label:'نوع الأبواب',kind:'one',per:'م²',opts:[['كله خشب',500,'perM'],['نص خشب ونص زجاج',550,'perM'],['كله زجاج',600,'perM']]},
-   {id:'ex',label:'إضافات',kind:'many',opts:[['إضاءة LED',150,{fn:s=>Math.ceil(s.w)>=8?200:150,note:'+150 ريال، و200 للدولاب 8 درف وفوق'}],['مرآة على باب',400],['أدراج داخلية 4',500],['زاوية L',1500]]}
+   {id:'ex',label:'إضافات',kind:'many',opts:[['إضاءة LED',150],['مرآة على باب',400],['أدراج داخلية 4',500],['زاوية L',1500]]}
   ]},
  dset:{name:'طقم سفرة طعام تفصيل',desc:'اختر مقاس السفرة وعدد الكراسي والسطح، وتقدر تضيف بوفيه بسطح مختلف.',custom:diningPrice,
   icon:'<rect x="4" y="30" width="40" height="5" rx="1.5" fill="currentColor"/><rect x="8" y="35" width="4" height="17" fill="currentColor"/><rect x="36" y="35" width="4" height="17" fill="currentColor"/><path d="M2 22v30M2 40h6v12M46 22v30M46 40h-6v12" stroke="currentColor" stroke-width="2.5" fill="none" opacity=".55"/><rect x="50" y="26" width="20" height="26" rx="2" fill="currentColor" opacity=".45"/><line x1="60" y1="28" x2="60" y2="50" stroke="var(--bg)" stroke-width="1.5"/>',
