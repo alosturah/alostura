@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>احسب سعر أثاثك</title>
-<meta name="claude:search" content="حاسبة أسعار أثاث تفصيل لمعرض الأسطورة للأثاث في جدة: يختار العميل غرفة نوم أو دولاب أو ديكور صالة أو سفرة طعام أو طقم سفرة تفصيل مع كراسي وبوفيه، ويحدد المقاس والخامة والإضافات فيظهر له السعر التقديري فورًا. يضيف القطع إلى طلب واحد، يرفق صورًا، ويرسله على واتساب. تصميم بني وذهبي وكريمي مع رسم لغرفة نوم. Furniture price calculator, quote builder.">
+<meta name="claude:search" content="حاسبة أسعار أثاث تفصيل لمعرض الأسطورة للأثاث في جدة: يختار العميل غرفة نوم مع دولاب، أو دولاب لحاله بعدد الدرف، أو طقم سفرة طعام تفصيل مع كراسي وبوفيه، فيظهر له السعر فورًا. يضيف القطع إلى طلب واحد، يرفق صورًا، ويرسله على واتساب. تصميم عصري فاتح بالأبيض والذهبي. Furniture price calculator, quote builder.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -51,17 +51,16 @@ header nav a:hover{background:var(--soft)}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.pic{aspect-ratio:16/10}}
 
 /* categories */
-.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:24px}
-@media(max-width:900px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
 .cat{display:flex;flex-direction:column;gap:0;padding:0;border:2px solid var(--line);border-radius:20px;background:var(--chip);cursor:pointer;font-weight:700;font-size:17px;overflow:hidden;text-align:start;transition:border-color .15s,box-shadow .15s}
-.cat .ph{display:grid;place-items:center;aspect-ratio:16/10;background:var(--soft);color:var(--ink)}
-.cat .ph svg{width:38%;height:auto}
+.cat .ph{display:grid;place-items:center;aspect-ratio:2/1;background:var(--soft);color:var(--ink)}
+.cat .ph svg{width:30%;height:auto}
 .cat .ph img{width:100%;height:100%;object-fit:cover}
 .cat .nm{padding:12px 14px}
 .cat:hover{border-color:var(--gold)}
 .cat[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
 .cat[aria-pressed=true] .nm{background:var(--gold);color:#2A190D}
-@media(max-width:560px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cats{gap:8px}.cat{font-size:15px}.cat .nm{padding:10px}}
 
 .calc{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
 @media(max-width:900px){.calc{grid-template-columns:1fr}}
@@ -170,7 +169,7 @@ footer a{text-decoration:none;font-weight:700}
  <div class="wrap">
   <div>
    <h1 class="br">اختر أثاثك… وشوف سعره على طول</h1>
-   <p>غرف نوم، دواليب، ديكورات صالات وسفر طعام، نفصّلها في مصنعنا على مقاسك. حدّد اللي تبيه ويطلع لك السعر التقديري، وبعدها أرسل طلبك على واتساب.</p>
+   <p>غرف نوم، دواليب وأطقم سفر طعام، نفصّلها في مصنعنا على مقاسك. حدّد اللي تبيه ويطلع لك السعر التقديري، وبعدها أرسل طلبك على واتساب.</p>
    <ul class="steps">
     <li><b>١</b> اختر القطعة</li>
     <li><b>٢</b> حدّد المقاس والخامة</li>
@@ -303,14 +302,16 @@ footer a{text-decoration:none;font-weight:700}
    base = سعر أساسي، add = يضاف للسعر، perM = سعر المتر، mul = يضرب في السعر */
 const PHONE='966500159065';
 /* صور شغلك: حط اسم ملف الصورة، مثال bed:'img/bed.jpg' — الفاضي يظهر رسم */
-const PHOTOS={hero:'',bed:'',ward:'',decor:'',dine:'',dset:''};
+const PHOTOS={hero:'',bed:'',ward:'',dset:''};
 const CATS={
- bed:{name:'غرفة نوم',desc:'اختر نوع الغرفة ومقاس السرير والدولاب، وبعدها ضيف اللي تبيه من الإضافات.',
+ bed:{name:'غرفة نوم',desc:'اختر نوع الغرفة ومقاس السرير، وإذا تبي دولاب حدد نوعه وعدد الدرف، وبعدها ضيف اللي تبيه من الإضافات.',
   icon:'<rect x="6" y="10" width="60" height="22" rx="5" fill="currentColor" opacity=".35"/><rect x="2" y="30" width="68" height="16" rx="4" fill="currentColor"/><rect x="12" y="24" width="18" height="8" rx="3" fill="currentColor" opacity=".6"/><rect x="42" y="24" width="18" height="8" rx="3" fill="currentColor" opacity=".6"/><rect x="4" y="46" width="6" height="6" fill="currentColor"/><rect x="62" y="46" width="6" height="6" fill="currentColor"/>',
   fields:[
    {id:'type',label:'نوع الغرفة',kind:'one',opts:[['تفصيل على المقاس',0,'base'],['جاهزة',4500,'base'],['تركي',7500,'base'],['صيني',6000,'base']]},
    {id:'size',label:'مقاس السرير',kind:'one',opts:[['مفرد 120×200',-800,'add',1800],['نفر ونص 160×200',0,'add',2400],['كينج 180×200',700,'add',2800],['سوبر كينج 200×200',1200,'add',3200]],def:2},
-   {id:'ward',label:'الدولاب',kind:'one',opts:[['بدون دولاب',0,'add'],['دولاب 2 متر',2500,'add'],['دولاب 3 متر',3800,'add'],['دولاب 4 متر',5000,'add']],def:2},
+   /* الدولاب: نفس حساب قسم الدولاب — عدد الدرف (يُقرّب لفوق) × 0.40 م × 2.40 م × سعر المتر المربع */
+   {id:'ward',label:'الدولاب',kind:'one',per:'م²',opts:[['بدون دولاب',0,'perM'],['دولاب كله خشب',500,'perM'],['دولاب نص خشب ونص زجاج',550,'perM'],['دولاب كله زجاج',600,'perM']],def:1},
+   {id:'doors',label:'عدد درف الدولاب',kind:'range',min:1,max:16,step:1,val:6,unit:'درفة',ceil:true,area:0.40*2.40,show:s=>s.ward>0},
    {id:'ex',label:'إضافات اختيارية',kind:'many',opts:[['كومودينو',350],['تسريحة',900],['شفنيرة',800],['ظهر سرير كابتونيه',1200],['إضاءة LED مخفية',450]]}
   ]},
  ward:{name:'دولاب',desc:'حدد عدد الدرف ونوع الأبواب. الحساب بالمتر المربع: الدرفة عرضها 40 سم والارتفاع 240 سم.',
@@ -321,15 +322,7 @@ const CATS={
    {id:'mat',label:'نوع الأبواب',kind:'one',per:'م²',opts:[['كله خشب',500,'perM'],['نص خشب ونص زجاج',550,'perM'],['كله زجاج',600,'perM']]},
    {id:'ex',label:'إضافات',kind:'many',opts:[['إضاءة داخلية',350],['مرآة على باب',400],['أدراج داخلية 4',500],['زاوية L',1500]]}
   ]},
- decor:{name:'ديكور صالة',desc:'مكتبة تلفزيون، خلفية جدارية، بانوهات أو رفوف، بالمتر.',
-  icon:'<rect x="4" y="4" width="64" height="40" rx="3" fill="currentColor" opacity=".35"/><rect x="18" y="12" width="36" height="20" rx="2" fill="currentColor"/><rect x="4" y="42" width="64" height="10" rx="2" fill="currentColor"/><rect x="8" y="10" width="5" height="30" rx="1" fill="currentColor" opacity=".7"/><rect x="59" y="10" width="5" height="30" rx="1" fill="currentColor" opacity=".7"/>',
-  fields:[
-   {id:'type',label:'نوع الديكور',kind:'one',opts:[['مكتبة تلفزيون',1200,'perM'],['خلفية تلفزيون جدارية',900,'perM'],['بانوهات وتجاليد جدار',650,'perM'],['رفوف عائمة',350,'perM']]},
-   {id:'w',label:'العرض',kind:'range',min:1,max:8,step:.5,val:3,unit:'متر'},
-   {id:'fin',label:'الخامة',kind:'one',opts:[['MDF مطفي',1,'mul'],['هاي جلوس لامع',1.15,'mul'],['قشرة خشب طبيعي',1.35,'mul']]},
-   {id:'ex',label:'إضافات',kind:'many',opts:[['إضاءة LED',450],['رخام صناعي خلف التلفزيون',1200],['وحدة أرضية بأدراج',900]],def:[0]}
-  ]},
- dset:{name:'طقم سفرة تفصيل',desc:'اختر مقاس السفرة وعدد الكراسي والسطح، وتقدر تضيف بوفيه بسطح مختلف.',custom:diningPrice,
+ dset:{name:'طقم سفرة طعام تفصيل',desc:'اختر مقاس السفرة وعدد الكراسي والسطح، وتقدر تضيف بوفيه بسطح مختلف.',custom:diningPrice,
   icon:'<rect x="4" y="30" width="40" height="5" rx="1.5" fill="currentColor"/><rect x="8" y="35" width="4" height="17" fill="currentColor"/><rect x="36" y="35" width="4" height="17" fill="currentColor"/><path d="M2 22v30M2 40h6v12M46 22v30M46 40h-6v12" stroke="currentColor" stroke-width="2.5" fill="none" opacity=".55"/><rect x="50" y="26" width="20" height="26" rx="2" fill="currentColor" opacity=".45"/><line x1="60" y1="28" x2="60" y2="50" stroke="var(--bg)" stroke-width="1.5"/>',
   fields:[
    {id:'table',label:'مقاس السفرة',kind:'one',opts:[['سفرة 8 كراسي'],['سفرة 10 كراسي'],['سفرة 12 كراسي'],['بدون سفرة']],hints:['\u2066220×120\u2069 سم','\u2066260×120\u2069 سم','\u2066300×120\u2069 سم','كراسي أو بوفيه فقط']},
@@ -337,13 +330,6 @@ const CATS={
    {id:'chairs',label:'عدد الكراسي',kind:'range',min:0,max:16,step:1,val:8,unit:'كرسي'},
    {id:'buf',label:'البوفيه',kind:'one',opts:[['بدون بوفيه'],['بوفيه حتى 200 سم'],['بوفيه من 210 إلى 240 سم']],def:1},
    {id:'btop',label:'سطح البوفيه',kind:'one',opts:[['سطح عادي'],['رخام عماني']],show:s=>s.buf>0}
-  ]},
- dine:{name:'سفرة طعام',desc:'سفرة على المقاس، وتقدر تضيف بوفيه.',
-  icon:'<rect x="6" y="18" width="60" height="7" rx="2" fill="currentColor"/><rect x="12" y="25" width="5" height="25" fill="currentColor"/><rect x="55" y="25" width="5" height="25" fill="currentColor"/><path d="M2 14v36M2 34h8v16" stroke="currentColor" stroke-width="3" fill="none" opacity=".55"/><path d="M70 14v36M70 34h-8v16" stroke="currentColor" stroke-width="3" fill="none" opacity=".55"/>',
-  fields:[
-   {id:'size',label:'مقاس السفرة',kind:'one',opts:[['160×90 سم',3500,'base'],['200×100 سم',4800,'base'],['240×110 سم',6500,'base'],['260×120 سم',7999,'base']],def:3},
-   {id:'top',label:'السطح',kind:'one',opts:[['خشب',0,'add'],['رخام',1200,'add'],['زجاج',600,'add']]},
-   {id:'buf',label:'البوفيه',kind:'one',opts:[['بدون بوفيه',0,'add'],['بوفيه 1.5 متر',2300,'add'],['بوفيه 2 متر',2999,'add']],def:2}
   ]}
 };
 /* ======= طقم السفرة التفصيل =======
@@ -378,8 +364,7 @@ function diningPrice(s){
  else if(!t&&!b&&n>0){total=n*C.chairRetail;tag='chairs'}
  return{total,off:0,lines,kv:true,tag};
 }
-/* عرض: سفرة خشب 260×120 + بوفيه 2 متر = 9,999 */
-const deal=(c,s)=>c==='dine'&&s.size===3&&s.top===0&&s.buf===2?999:0;
+const deal=()=>0;
 
 const $=i=>document.getElementById(i);
 const fmt=n=>Math.round(n).toLocaleString('ar-SA');
@@ -396,12 +381,13 @@ function calc(cat,s){
  if(CATS[cat].custom)return CATS[cat].custom(s);
  const c=CATS[cat];let base=0,add=0,perM=0,mul=1,w=1;const lines=[];
  for(const f of c.fields){
+  if(f.show&&!f.show(s))continue;
   const v=s[f.id];
   if(f.kind==='range'){if(f.ceil){const n=Math.ceil(v);w=n*f.area;lines.push([f.label,n+' '+f.unit+' ('+(+w.toFixed(2))+' م²)'])}else{w=v;lines.push([f.label,v+' '+f.unit])}continue}
   if(f.kind==='many'){v.forEach(i=>{const[o,p]=f.opts[i];add+=p;lines.push([o,'+'+fmt(p)])});continue}
   const[o,,t]=f.opts[v],p=P(f.opts[v],s);
   if(t==='base')base+=p;else if(t==='add')add+=p;else if(t==='perM')perM+=p;else mul*=p;
-  lines.push([o,t==='add'&&p?(p>0?'+':'')+fmt(p):t==='perM'?fmt(p)+' للمتر'+(f.per?' المربع':''):t==='base'&&p?fmt(p):'']);
+  lines.push([o,t==='add'&&p?(p>0?'+':'')+fmt(p):t==='perM'?(p?fmt(p)+' للمتر'+(f.per?' المربع':''):''):t==='base'&&p?fmt(p):'']);
  }
  const before=base+perM*w*mul+add, off=deal(cat,s);
  return{total:before-off,off,lines};
@@ -419,7 +405,7 @@ function renderFields(){
   const many=f.kind==='many';
   return`<fieldset><legend>${f.label}${many?'<small>اختر اللي تبيه</small>':''}</legend><div class="opts">${f.opts.map((op,i)=>{const[o,,t]=op,p=P(op,s);
    const on=many?s[f.id].includes(i):s[f.id]===i;
-   const hint=many?'+'+fmt(p)+' ريال':t==='perM'?fmt(p)+' ريال للمتر'+(f.per?' المربع':''):t==='base'?(p?'من '+fmt(p)+' ريال':'السعر حسب المقاس والدولاب'):t==='add'&&p>0?'+'+fmt(p)+' ريال':(f.hints?.[i]||'');
+   const hint=many?'+'+fmt(p)+' ريال':t==='perM'?(p?fmt(p)+' ريال للمتر'+(f.per?' المربع':''):''):t==='base'?(p?'من '+fmt(p)+' ريال':'السعر حسب المقاس والدولاب'):t==='add'&&p>0?'+'+fmt(p)+' ريال':(f.hints?.[i]||'');
    return`<label class="opt"><input type="${many?'checkbox':'radio'}" name="${nm}" id="${nm}-${i}" data-f="${f.id}" value="${i}" ${on?'checked':''}><span>${o}${hint?`<i>${hint}</i>`:''}</span></label>`}).join('')}</div></fieldset>`;
  }).join('');
 }
@@ -464,7 +450,7 @@ $('fields').addEventListener('input',e=>{
  else if(el.type==='checkbox'){const v=+el.value;s[f]=el.checked?[...s[f],v].sort():s[f].filter(x=>x!==v)}
  else{s[f]=+el.value;
   if(S.cat==='dset'&&f==='table'&&DINING_COSTS.tables[s.table])s.chairs=DINING_COSTS.tables[s.table].seats;
-  if((f==='type'&&S.cat==='bed')||(S.cat==='dset'&&(f==='table'||f==='buf'))){const id=el.id;renderFields();$(id)?.focus()}}
+  if((S.cat==='bed'&&(f==='type'||f==='ward'))||(S.cat==='dset'&&(f==='table'||f==='buf'))){const id=el.id;renderFields();$(id)?.focus()}}
  renderSum();renderCart();save();
 });
 let pics=[];
