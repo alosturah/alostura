@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>احسب سعر أثاثك</title>
+<meta name="claude:search" content="حاسبة أسعار أثاث تفصيل لمعرض الأسطورة للأثاث في جدة: يختار العميل غرفة نوم أو دولاب أو ديكور صالة أو سفرة طعام أو طقم سفرة تفصيل مع كراسي وبوفيه، ويحدد المقاس والخامة والإضافات فيظهر له السعر التقديري فورًا. يضيف القطع إلى طلب واحد، يرفق صورًا، ويرسله على واتساب. تصميم بني وذهبي وكريمي مع رسم لغرفة نوم. Furniture price calculator, quote builder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Elgharib";src:url(brand.ttf) format("truetype");font-display:swap}
+:root{color-scheme:light dark;
+--brown:#3B2414;--gold:#E8B83A;--cream:#FFF5E1;--ink0:#2A190D;
+--bg:light-dark(#ffffff,#14100c);--ink:light-dark(#2A190D,#FFF5E1);--card:light-dark(#faf6ee,#1f1812);
+--soft:light-dark(#FFF5E1,#221a12);--line:light-dark(#ece3d3,#3a2e22);--mute:light-dark(#7a6655,#bfae98);--chip:light-dark(#fff,#1f1812);--accent:light-dark(#9a6b10,#E8B83A);
+--band:light-dark(#ffffff,#14100c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+.br{font-family:Elgharib,Tajawal,sans-serif;font-feature-settings:"liga" 0,"dlig" 0,"calt" 0;font-variant-ligatures:none;word-spacing:.12em;font-weight:400}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* header */
+header{background:var(--band);color:var(--ink);padding-block:14px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:6}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-size:30px;line-height:1;color:var(--ink)}
+.logo span{font-size:14px;opacity:.8}
+header nav{display:flex;gap:6px;flex-wrap:wrap}
+header nav a{text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:500}
+header nav a:hover{background:var(--soft)}
+.wa{background:var(--gold);color:var(--ink0)!important;font-weight:800!important}
+
+/* hero */
+.hero{background:var(--bg);color:var(--ink);padding-block:clamp(32px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.1;margin:0 0 16px;color:var(--ink)}
+.hero p{font-size:18px;margin:0 0 24px;max-width:34em;color:var(--mute)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px;padding:0;list-style:none}
+.steps li{background:var(--soft);border-radius:999px;padding:8px 16px;font-size:15px}
+.steps li b{color:var(--accent)}
+.btn.go{display:inline-flex;width:auto;padding:0 28px;margin-bottom:8px}
+.pic{border-radius:28px;overflow:hidden;background:var(--soft);aspect-ratio:560/360}
+.pic svg,.pic img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.pic{aspect-ratio:16/10}}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:24px}
+@media(max-width:900px){.cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cat{display:flex;flex-direction:column;gap:0;padding:0;border:2px solid var(--line);border-radius:20px;background:var(--chip);cursor:pointer;font-weight:700;font-size:17px;overflow:hidden;text-align:start;transition:border-color .15s,box-shadow .15s}
+.cat .ph{display:grid;place-items:center;aspect-ratio:16/10;background:var(--soft);color:var(--ink)}
+.cat .ph svg{width:38%;height:auto}
+.cat .ph img{width:100%;height:100%;object-fit:cover}
+.cat .nm{padding:12px 14px}
+.cat:hover{border-color:var(--gold)}
+.cat[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+.cat[aria-pressed=true] .nm{background:var(--gold);color:#2A190D}
+@media(max-width:560px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:start}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 20px}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-weight:800;font-size:18px;margin-bottom:10px;padding:0}
+legend small{font-weight:500;color:var(--mute);font-size:14px;margin-inline-start:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:8px 16px;border:2px solid var(--line);border-radius:14px;background:var(--chip);font-weight:500;line-height:1.3}
+.opt span i{font-style:normal;font-size:13px;color:var(--mute)}
+.opt input:checked+span{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 22%,var(--chip));font-weight:700}
+.opt input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.range{display:flex;align-items:center;gap:14px;background:var(--chip);border:2px solid var(--line);border-radius:14px;padding:10px 16px}
+.range input{flex:1;accent-color:#c9961f;height:32px}
+:root[data-theme=dark] .range input{accent-color:var(--gold)}
+.range output{font-weight:800;font-size:20px;min-width:4.5em;text-align:center}
+
+/* summary */
+.sum{position:sticky;top:88px;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 24px 48px -28px #2a190d55}
+.sum h3{margin:0 0 4px;font-size:17px;font-weight:700;color:var(--mute)}
+.price{font-size:clamp(40px,5vw,52px);font-weight:800;line-height:1.1;color:var(--ink);margin:4px 0}
+.price small{font-size:20px;font-weight:500;color:var(--accent)}
+.saving{display:inline-block;background:var(--gold);color:var(--ink0);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin-bottom:6px}
+.sum ul{list-style:none;margin:10px 0 16px;padding:12px 0 0;border-top:1px solid var(--line);font-size:15px}
+.sum li{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.sum li span:last-child{white-space:nowrap;color:var(--mute)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:0;border-radius:14px;font-weight:800;font-size:17px;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);color:var(--ink0)}
+.btn.ghost{background:transparent;border:2px solid #ffffff40;color:var(--cream)}
+.btn.dark{background:light-dark(#2A190D,#E8B83A);color:light-dark(#FFF5E1,#2A190D)}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+
+/* order */
+.order{background:var(--card)}
+.order .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+@media(max-width:860px){.order .wrap{grid-template-columns:1fr}}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.items b{display:block;font-size:17px}
+.items small{color:var(--mute);font-size:14px}
+.items .p{font-weight:800;white-space:nowrap}
+.x{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:20px;line-height:1}
+.total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0 4px;font-size:20px;font-weight:800}
+.total span:last-child{font-size:clamp(30px,4vw,40px);color:var(--ink)}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:18px;text-align:center;color:var(--mute)}
+label.f{display:block;font-weight:700;margin:0 0 12px}
+label.f input,label.f textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;font-size:16px;border:2px solid var(--line);border-radius:12px;background:var(--chip)}
+label.f textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){.row2{grid-template-columns:1fr}}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin-top:6px;min-height:92px;padding:14px;border:2px dashed var(--line);border-radius:14px;background:var(--chip);cursor:pointer;text-align:center}
+.drop:hover,.drop:focus-within{border-color:var(--gold)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop small{color:var(--mute);font-weight:400;font-size:14px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:10px}
+.thumbs div{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--soft)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs button{position:absolute;top:4px;inset-inline-end:4px;width:32px;height:32px;border:0;border-radius:50%;background:#2A190Dcc;color:#fff;cursor:pointer;font-size:18px;line-height:1}
+.hint{font-size:14px;color:var(--accent);margin:8px 0 0;font-weight:500}
+div.f{margin-bottom:12px}
+div.f>span{font-weight:700}
+.acts{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-top:6px}
+.copy{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.toast{min-height:1.6em;font-size:14px;color:var(--mute);margin-top:8px}
+
+/* how + footer */
+.how .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.how .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.how div b{display:block;font-size:30px;color:var(--accent);line-height:1.1}
+.how div p{margin:4px 0 0;color:var(--mute)}
+footer{background:var(--soft);color:var(--ink)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+footer .br{font-size:40px;color:var(--ink);line-height:1.1}
+footer p{margin:4px 0}
+footer a{text-decoration:none;font-weight:700}
+
+/* mobile bar */
+.bar{display:none}
+@media(max-width:900px){
+ .sum{position:static}
+ .bar{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:5;background:var(--chip);color:var(--ink);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-left));padding-bottom:max(10px,env(safe-area-inset-bottom));gap:12px;align-items:center;justify-content:space-between;box-shadow:0 -8px 24px #0004}
+ .bar b{font-size:22px;color:var(--ink)}
+ .bar .btn{width:auto;padding:0 18px;min-height:46px}
+ body{padding-bottom:76px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap">
+  <a class="logo" href="#calc"><b class="br">الأسطورة للأثاث</b><span>جدة</span></a>
+  <nav>
+   <a href="#calc">احسب السعر</a>
+   <a href="#order">طلبي</a>
+   <a class="wa" href="https://wa.me/966500159065" target="_blank" rel="noopener">واتساب 0500159065</a>
+  </nav>
+ </div>
+</header>
+
+<section class="hero band">
+ <div class="wrap">
+  <div>
+   <h1 class="br">اختر أثاثك… وشوف سعره على طول</h1>
+   <p>غرف نوم، دواليب، ديكورات صالات وسفر طعام، نفصّلها في مصنعنا على مقاسك. حدّد اللي تبيه ويطلع لك السعر التقديري، وبعدها أرسل طلبك على واتساب.</p>
+   <ul class="steps">
+    <li><b>١</b> اختر القطعة</li>
+    <li><b>٢</b> حدّد المقاس والخامة</li>
+    <li><b>٣</b> أرسل الطلب</li>
+   </ul>
+   <a class="btn gold go" href="#calc">ابدأ واحسب السعر</a>
+  </div>
+  <div class="pic" id="heroPic"><svg viewBox="0 0 560 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="رسم غرفة نوم فيها سرير بظهر مبطن ودولاب وكومودينو">
+   <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf1dd"/><stop offset="1" stop-color="#f1e0bf"/></linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8B83A" stop-opacity=".55"/><stop offset="1" stop-color="#E8B83A" stop-opacity="0"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c79a6b"/><stop offset="1" stop-color="#a87a4e"/></linearGradient>
+   </defs>
+   <rect x="0" y="0" width="560" height="300" fill="url(#wall)"/>
+   <rect x="0" y="240" width="560" height="60" fill="#e2c9a0"/>
+   <!-- wardrobe -->
+   <rect x="390" y="40" width="150" height="205" rx="6" fill="url(#wood)"/>
+   <rect x="390" y="40" width="10" height="205" fill="#e2c091"/>
+   <line x1="465" y1="46" x2="465" y2="240" stroke="#7d5634" stroke-width="2"/>
+   <rect x="453" y="120" width="4" height="34" rx="2" fill="#E8B83A"/><rect x="473" y="120" width="4" height="34" rx="2" fill="#E8B83A"/>
+   <rect x="396" y="46" width="138" height="4" fill="#ffe7a8" opacity=".7"/>
+   <!-- headboard -->
+   <rect x="110" y="70" width="230" height="120" rx="14" fill="#E8B83A"/>
+   <g fill="#d4a12c"><rect x="122" y="82" width="64" height="96" rx="10"/><rect x="193" y="82" width="64" height="96" rx="10"/><rect x="264" y="82" width="64" height="96" rx="10"/></g>
+   <g fill="#f3cf6c" opacity=".7"><rect x="122" y="82" width="8" height="96" rx="4"/><rect x="193" y="82" width="8" height="96" rx="4"/><rect x="264" y="82" width="8" height="96" rx="4"/></g>
+   <rect x="110" y="62" width="230" height="10" rx="5" fill="url(#glow)"/>
+   <!-- bed -->
+   <path d="M92 190h266a12 12 0 0 1 12 12v30H80v-30a12 12 0 0 1 12-12z" fill="#ffffff"/>
+   <path d="M80 214h290v18H80z" fill="#e8d9bc"/>
+   <rect x="80" y="232" width="290" height="16" rx="4" fill="#7d5634"/>
+   <rect x="128" y="168" width="82" height="30" rx="12" fill="#fffaf0"/><rect x="240" y="168" width="82" height="30" rx="12" fill="#fffaf0"/>
+   <path d="M200 196h170v36H200z" fill="#c9a25a" opacity=".9"/>
+   <!-- nightstands -->
+   <rect x="38" y="190" width="50" height="52" rx="5" fill="url(#wood)"/><rect x="48" y="214" width="30" height="3" rx="1.5" fill="#E8B83A"/>
+   <path d="M52 186h22l-4-28h-14z" fill="#FFF5E1"/><rect x="61" y="186" width="4" height="4" fill="#7d5634"/>
+   <ellipse cx="63" cy="150" rx="40" ry="26" fill="#E8B83A" opacity=".18"/>
+   <!-- pendant -->
+   <line x1="225" y1="10" x2="225" y2="28" stroke="#E8B83A" stroke-width="2"/>
+   <path d="M211 28h28l-6 14h-16z" fill="#E8B83A"/>
+   <path d="M196 42h58l40 140H156z" fill="#E8B83A" opacity=".12"/>
+   <!-- labels -->
+   <g font-family="Tajawal,sans-serif" font-size="14" font-weight="700" fill="#3B2414">
+    <text x="465" y="30" text-anchor="middle">دولاب تفصيل</text>
+    <text x="225" y="275" text-anchor="middle" fill="#3B2414">غرفة نوم على مقاسك</text>
+   </g>
+   <ellipse cx="225" cy="252" rx="160" ry="6" fill="#7d5634" opacity=".18"/>
+  </svg></div>
+ </div>
+</section>
+
+<main class="band" id="calc">
+ <div class="wrap">
+  <div class="cats" id="cats" role="group" aria-label="نوع الأثاث"></div>
+  <div class="calc">
+   <form id="form" onsubmit="return false">
+    <h2 class="br" id="ctitle"></h2>
+    <p class="sub" id="cdesc"></p>
+    <div id="fields"></div>
+   </form>
+   <aside class="sum" aria-live="polite">
+    <h3 id="sname">السعر التقديري</h3>
+    <div id="saving"></div>
+    <div class="price"><span id="price">0</span> <small id="cur">ريال</small></div>
+    <ul id="lines"></ul>
+    <button class="btn gold" id="add" type="button">أضف للطلب</button>
+    <p class="note" id="pnote">السعر تقديري، والسعر النهائي يتأكد بعد القياس والمعاينة.</p>
+   </aside>
+  </div>
+ </div>
+</main>
+
+<section class="order band" id="order">
+ <div class="wrap">
+  <div>
+   <h2 class="br">طلبي</h2>
+   <p class="sub">كل القطع اللي أضفتها، وتقدر تحذف أي قطعة.</p>
+   <ul class="items" id="items"></ul>
+   <div class="total" id="totalRow"><span>الإجمالي التقديري</span><span><span id="total">0</span> ريال</span></div>
+   <p class="sub" id="tnote" hidden>فيه قطع سعرها نحدده لك بالتواصل، وما هي داخلة في الإجمالي.</p>
+  </div>
+  <div>
+   <h2 class="br">أرسل طلبك</h2>
+   <p class="sub">نرد عليك على واتساب ونرتب موعد القياس.</p>
+   <div class="row2">
+    <label class="f">الاسم<input id="cname" autocomplete="name" placeholder="اسمك"></label>
+    <label class="f">الحي / المدينة<input id="carea" placeholder="مثال: الصفا، جدة"></label>
+   </div>
+   <label class="f">ملاحظات أو مقاسات<textarea id="cnotes" placeholder="مثال: الجدار عرضه 3.5 متر، أبغا اللون أبيض مطفي"></textarea></label>
+   <div class="f"><span>صور (اختياري)</span>
+    <label class="drop" for="cphotos"><input type="file" id="cphotos" accept="image/*" multiple><b>أرفق صور</b><small>صورة المكان، أو تصميم عاجبك، أو مقاسات مكتوبة</small></label>
+    <div class="thumbs" id="thumbs"></div>
+    <p class="hint" id="phint" hidden>الصور ما تنرسل تلقائي. بعد ما ينفتح واتساب، أرفقها في نفس المحادثة.</p>
+   </div>
+   <div class="acts">
+    <a class="btn dark" id="send" href="https://wa.me/966500159065" target="_blank" rel="noopener">أرسل على واتساب</a>
+    <button class="btn copy" id="copy" type="button">نسخ الطلب</button>
+   </div>
+   <div class="toast" id="toast" role="status"></div>
+  </div>
+ </div>
+</section>
+
+<section class="how band">
+ <div class="wrap">
+  <div><b class="br">مصنعنا</b><p>نفصّل وننفذ القطعة في مصنعنا.</p></div>
+  <div><b class="br">على مقاسك</b><p>المقاس واللون والخامة حسب اختيارك.</p></div>
+  <div><b class="br">قياس ومعاينة</b><p>نتأكد من المقاسات قبل التنفيذ.</p></div>
+  <div><b class="br">واتساب</b><p>تابع طلبك معنا مباشرة على 0500159065.</p></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <div>
+   <div class="br">الأسطورة للأثاث</div>
+   <p>حراج الصواريخ – سوق عمرين – سوق 7 | جدة</p>
+  </div>
+  <div>
+   <p>واتساب واتصال: <a href="https://wa.me/966500159065" target="_blank" rel="noopener">0500159065</a></p>
+   <p>تيك توك: <a href="https://www.tiktok.com/@alostura.furniture" target="_blank" rel="noopener">@alostura.furniture</a></p>
+  </div>
+ </div>
+</footer>
+
+<div class="bar"><div><small>السعر التقديري</small><br><b><span id="bprice">0</span> <span id="bcur">ريال</span></b></div><button class="btn gold" id="badd" type="button">أضف للطلب</button></div>
+
+<script>
+{
+/* ======= الأسعار: عدّلها من هنا =======
+   base = سعر أساسي، add = يضاف للسعر، perM = سعر المتر، mul = يضرب في السعر */
+const PHONE='966500159065';
+/* صور شغلك: حط اسم ملف الصورة، مثال bed:'img/bed.jpg' — الفاضي يظهر رسم */
+const PHOTOS={hero:'',bed:'',ward:'',decor:'',dine:'',dset:''};
+const CATS={
+ bed:{name:'غرفة نوم',desc:'اختر نوع الغرفة ومقاس السرير والدولاب، وبعدها ضيف اللي تبيه من الإضافات.',
+  icon:'<rect x="6" y="10" width="60" height="22" rx="5" fill="currentColor" opacity=".35"/><rect x="2" y="30" width="68" height="16" rx="4" fill="currentColor"/><rect x="12" y="24" width="18" height="8" rx="3" fill="currentColor" opacity=".6"/><rect x="42" y="24" width="18" height="8" rx="3" fill="currentColor" opacity=".6"/><rect x="4" y="46" width="6" height="6" fill="currentColor"/><rect x="62" y="46" width="6" height="6" fill="currentColor"/>',
+  fields:[
+   {id:'type',label:'نوع الغرفة',kind:'one',opts:[['تفصيل على المقاس',0,'base'],['جاهزة',4500,'base'],['تركي',7500,'base'],['صيني',6000,'base']]},
+   {id:'size',label:'مقاس السرير',kind:'one',opts:[['مفرد 120×200',-800,'add',1800],['نفر ونص 160×200',0,'add',2400],['كينج 180×200',700,'add',2800],['سوبر كينج 200×200',1200,'add',3200]],def:2},
+   {id:'ward',label:'الدولاب',kind:'one',opts:[['بدون دولاب',0,'add'],['دولاب 2 متر',2500,'add'],['دولاب 3 متر',3800,'add'],['دولاب 4 متر',5000,'add']],def:2},
+   {id:'ex',label:'إضافات اختيارية',kind:'many',opts:[['كومودينو',350],['تسريحة',900],['شفنيرة',800],['ظهر سرير كابتونيه',1200],['إضاءة LED مخفية',450]]}
+  ]},
+ ward:{name:'دولاب',desc:'حدد عدد الدرف ونوع الأبواب. الحساب بالمتر المربع: الدرفة عرضها 40 سم والارتفاع 240 سم.',
+  icon:'<rect x="10" y="2" width="52" height="50" rx="3" fill="currentColor"/><line x1="36" y1="6" x2="36" y2="48" stroke="var(--bg)" stroke-width="2"/><rect x="30" y="22" width="2.5" height="10" rx="1" fill="var(--bg)"/><rect x="39.5" y="22" width="2.5" height="10" rx="1" fill="var(--bg)"/>',
+  fields:[
+   /* المساحة = عدد الدرف (يُقرّب لفوق) × 0.40 م × 2.40 م */
+   {id:'w',label:'عدد الدرف',kind:'range',min:1,max:16,step:1,val:6,unit:'درفة',ceil:true,area:0.40*2.40},
+   {id:'mat',label:'نوع الأبواب',kind:'one',per:'م²',opts:[['كله خشب',500,'perM'],['نص خشب ونص زجاج',550,'perM'],['كله زجاج',600,'perM']]},
+   {id:'ex',label:'إضافات',kind:'many',opts:[['إضاءة داخلية',350],['مرآة على باب',400],['أدراج داخلية 4',500],['زاوية L',1500]]}
+  ]},
+ decor:{name:'ديكور صالة',desc:'مكتبة تلفزيون، خلفية جدارية، بانوهات أو رفوف، بالمتر.',
+  icon:'<rect x="4" y="4" width="64" height="40" rx="3" fill="currentColor" opacity=".35"/><rect x="18" y="12" width="36" height="20" rx="2" fill="currentColor"/><rect x="4" y="42" width="64" height="10" rx="2" fill="currentColor"/><rect x="8" y="10" width="5" height="30" rx="1" fill="currentColor" opacity=".7"/><rect x="59" y="10" width="5" height="30" rx="1" fill="currentColor" opacity=".7"/>',
+  fields:[
+   {id:'type',label:'نوع الديكور',kind:'one',opts:[['مكتبة تلفزيون',1200,'perM'],['خلفية تلفزيون جدارية',900,'perM'],['بانوهات وتجاليد جدار',650,'perM'],['رفوف عائمة',350,'perM']]},
+   {id:'w',label:'العرض',kind:'range',min:1,max:8,step:.5,val:3,unit:'متر'},
+   {id:'fin',label:'الخامة',kind:'one',opts:[['MDF مطفي',1,'mul'],['هاي جلوس لامع',1.15,'mul'],['قشرة خشب طبيعي',1.35,'mul']]},
+   {id:'ex',label:'إضافات',kind:'many',opts:[['إضاءة LED',450],['رخام صناعي خلف التلفزيون',1200],['وحدة أرضية بأدراج',900]],def:[0]}
+  ]},
+ dset:{name:'طقم سفرة تفصيل',desc:'اختر مقاس السفرة وعدد الكراسي والسطح، وتقدر تضيف بوفيه بسطح مختلف.',custom:diningPrice,
+  icon:'<rect x="4" y="30" width="40" height="5" rx="1.5" fill="currentColor"/><rect x="8" y="35" width="4" height="17" fill="currentColor"/><rect x="36" y="35" width="4" height="17" fill="currentColor"/><path d="M2 22v30M2 40h6v12M46 22v30M46 40h-6v12" stroke="currentColor" stroke-width="2.5" fill="none" opacity=".55"/><rect x="50" y="26" width="20" height="26" rx="2" fill="currentColor" opacity=".45"/><line x1="60" y1="28" x2="60" y2="50" stroke="var(--bg)" stroke-width="1.5"/>',
+  fields:[
+   {id:'table',label:'مقاس السفرة',kind:'one',opts:[['سفرة 8 كراسي'],['سفرة 10 كراسي'],['سفرة 12 كراسي'],['بدون سفرة']],hints:['\u2066220×120\u2069 سم','\u2066260×120\u2069 سم','\u2066300×120\u2069 سم','كراسي أو بوفيه فقط']},
+   {id:'top',label:'سطح السفرة',kind:'one',opts:[['سطح عادي'],['رخام عماني']],show:s=>s.table<3},
+   {id:'chairs',label:'عدد الكراسي',kind:'range',min:0,max:16,step:1,val:8,unit:'كرسي'},
+   {id:'buf',label:'البوفيه',kind:'one',opts:[['بدون بوفيه'],['بوفيه حتى 200 سم'],['بوفيه من 210 إلى 240 سم']],def:1},
+   {id:'btop',label:'سطح البوفيه',kind:'one',opts:[['سطح عادي'],['رخام عماني']],show:s=>s.buf>0}
+  ]},
+ dine:{name:'سفرة طعام',desc:'سفرة على المقاس، وتقدر تضيف بوفيه.',
+  icon:'<rect x="6" y="18" width="60" height="7" rx="2" fill="currentColor"/><rect x="12" y="25" width="5" height="25" fill="currentColor"/><rect x="55" y="25" width="5" height="25" fill="currentColor"/><path d="M2 14v36M2 34h8v16" stroke="currentColor" stroke-width="3" fill="none" opacity=".55"/><path d="M70 14v36M70 34h-8v16" stroke="currentColor" stroke-width="3" fill="none" opacity=".55"/>',
+  fields:[
+   {id:'size',label:'مقاس السفرة',kind:'one',opts:[['160×90 سم',3500,'base'],['200×100 سم',4800,'base'],['240×110 سم',6500,'base'],['260×120 سم',7999,'base']],def:3},
+   {id:'top',label:'السطح',kind:'one',opts:[['خشب',0,'add'],['رخام',1200,'add'],['زجاج',600,'add']]},
+   {id:'buf',label:'البوفيه',kind:'one',opts:[['بدون بوفيه',0,'add'],['بوفيه 1.5 متر',2300,'add'],['بوفيه 2 متر',2999,'add']],def:2}
+  ]}
+};
+/* ======= طقم السفرة التفصيل =======
+   التكاليف الأساسية (شاملة الضريبة) — داخلية، ما تظهر للعميل */
+const DINING_COSTS={
+ chairCost:350,      // تكلفة الكرسي داخل الطقم
+ chairRetail:450,    // سعر بيع الكرسي لحاله
+ tables:[            // std = سطح عادي، marble = رخام عماني
+  {seats:8, dim:'\u2066220×120\u2069 سم',std:2300,marble:3100},
+  {seats:10,dim:'\u2066260×120\u2069 سم',std:3000,marble:3900},
+  {seats:12,dim:'\u2066300×120\u2069 سم',std:3700,marble:4700}],
+ buffets:[
+  {label:'حتى 200 سم',std:1900,marble:2300},
+  {label:'من 210 إلى 240 سم',std:2300,marble:2800}]
+};
+/* قواعد التسعير — السعر النهائي شامل الضريبة والتوصيل والتركيب، لا تُضاف ضريبة مرة ثانية */
+const DINING_RULES={
+ setMarkup:1500,     // ربح ثابت للطقم الكامل فقط (سفرة + كراسي + بوفيه)
+ tableChairsMarkup:500 // ربح ثابت لسفرة + كراسي بدون بوفيه
+};
+const TOPS=['سطح عادي','رخام عماني'],TOPK=['std','marble'];
+function diningPrice(s){
+ const C=DINING_COSTS,R=DINING_RULES,t=C.tables[s.table],b=C.buffets[s.buf-1],n=Math.max(0,Math.ceil(s.chairs));
+ const lines=[['السفرة',t?`${t.seats} كراسي · ${t.dim}`:'بدون سفرة']];
+ if(t)lines.push(['سطح السفرة',TOPS[s.top]]);
+ lines.push(['الكراسي',n?n+' '+(n>2&&n<11?'كراسي':'كرسي'):'بدون كراسي']);
+ lines.push(['البوفيه',b?b.label:'بدون بوفيه']);
+ if(b)lines.push(['سطح البوفيه',TOPS[s.btop]]);
+ let total=null,tag='';
+ if(t&&n>0&&b){total=t[TOPK[s.top]]+n*C.chairCost+b[TOPK[s.btop]]+R.setMarkup;tag='set'}
+ else if(t&&n>0&&!b){total=t[TOPK[s.top]]+n*C.chairCost+R.tableChairsMarkup;tag='tc'}
+ else if(!t&&!b&&n>0){total=n*C.chairRetail;tag='chairs'}
+ return{total,off:0,lines,kv:true,tag};
+}
+/* عرض: سفرة خشب 260×120 + بوفيه 2 متر = 9,999 */
+const deal=(c,s)=>c==='dine'&&s.size===3&&s.top===0&&s.buf===2?999:0;
+
+const $=i=>document.getElementById(i);
+const fmt=n=>Math.round(n).toLocaleString('ar-SA');
+const desc=r=>r.lines.map(l=>r.kv?l[0]+': '+l[1]:l[0]).join('، ');
+const pr=r=>r.total==null?'السعر بالتواصل':fmt(r.total)+' ريال';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const fresh=()=>Object.fromEntries(Object.entries(CATS).map(([k,c])=>[k,Object.fromEntries(c.fields.map(f=>[f.id,f.kind==='range'?f.val:f.kind==='many'?(f.def||[]):(f.def||0)]))]));
+let S={cat:'bed',sel:fresh(),cart:[]};
+
+/* سعر الخيار: الرقم الرابع يُستخدم إذا النوع «تفصيل» */
+const P=(o,s)=>o[3]!=null&&s.type===0?o[3]:o[1];
+function calc(cat,s){
+ if(CATS[cat].custom)return CATS[cat].custom(s);
+ const c=CATS[cat];let base=0,add=0,perM=0,mul=1,w=1;const lines=[];
+ for(const f of c.fields){
+  const v=s[f.id];
+  if(f.kind==='range'){if(f.ceil){const n=Math.ceil(v);w=n*f.area;lines.push([f.label,n+' '+f.unit+' ('+(+w.toFixed(2))+' م²)'])}else{w=v;lines.push([f.label,v+' '+f.unit])}continue}
+  if(f.kind==='many'){v.forEach(i=>{const[o,p]=f.opts[i];add+=p;lines.push([o,'+'+fmt(p)])});continue}
+  const[o,,t]=f.opts[v],p=P(f.opts[v],s);
+  if(t==='base')base+=p;else if(t==='add')add+=p;else if(t==='perM')perM+=p;else mul*=p;
+  lines.push([o,t==='add'&&p?(p>0?'+':'')+fmt(p):t==='perM'?fmt(p)+' للمتر'+(f.per?' المربع':''):t==='base'&&p?fmt(p):'']);
+ }
+ const before=base+perM*w*mul+add, off=deal(cat,s);
+ return{total:before-off,off,lines};
+}
+
+function renderCats(){
+ $('cats').innerHTML=Object.entries(CATS).map(([k,c])=>`<button type="button" class="cat" data-k="${k}" aria-pressed="${k===S.cat}"><span class="ph">${PHOTOS[k]?`<img src="${PHOTOS[k]}" alt="">`:`<svg viewBox="0 0 72 56" aria-hidden="true">${c.icon}</svg>`}</span><span class="nm">${c.name}</span></button>`).join('');
+}
+function renderFields(){
+ const c=CATS[S.cat],s=S.sel[S.cat];
+ $('ctitle').textContent=c.name;$('cdesc').textContent=c.desc;
+ $('fields').innerHTML=c.fields.filter(f=>!f.show||f.show(s)).map(f=>{
+  const nm=S.cat+'-'+f.id;
+  if(f.kind==='range')return`<fieldset><legend>${f.label}</legend><div class="range"><input type="range" id="${nm}" data-f="${f.id}" min="${f.min}" max="${f.max}" step="${f.step}" value="${s[f.id]}" aria-label="${f.label}"><output id="${nm}-o">${s[f.id]} ${f.unit}</output></div></fieldset>`;
+  const many=f.kind==='many';
+  return`<fieldset><legend>${f.label}${many?'<small>اختر اللي تبيه</small>':''}</legend><div class="opts">${f.opts.map((op,i)=>{const[o,,t]=op,p=P(op,s);
+   const on=many?s[f.id].includes(i):s[f.id]===i;
+   const hint=many?'+'+fmt(p)+' ريال':t==='perM'?fmt(p)+' ريال للمتر'+(f.per?' المربع':''):t==='base'?(p?'من '+fmt(p)+' ريال':'السعر حسب المقاس والدولاب'):t==='add'&&p>0?'+'+fmt(p)+' ريال':(f.hints?.[i]||'');
+   return`<label class="opt"><input type="${many?'checkbox':'radio'}" name="${nm}" id="${nm}-${i}" data-f="${f.id}" value="${i}" ${on?'checked':''}><span>${o}${hint?`<i>${hint}</i>`:''}</span></label>`}).join('')}</div></fieldset>`;
+ }).join('');
+}
+function renderSum(){
+ const r=calc(S.cat,S.sel[S.cat]);
+ $('sname').textContent='السعر التقديري: '+CATS[S.cat].name;
+ const none=r.total==null;
+ $('price').textContent=none?'بالتواصل':fmt(r.total);$('bprice').textContent=none?'بالتواصل':fmt(r.total);
+ $('cur').hidden=none;$('bcur').hidden=none;
+ $('saving').innerHTML=r.off?`<span class="saving">عرض السفرة + البوفيه: وفّرت ${fmt(r.off)} ريال</span>`:r.tag==='set'?'<span class="saving">طقم كامل</span>':'';
+ $('pnote').textContent=none?'السعر المباشر متاح للسفرة مع الكراسي (مع بوفيه أو بدونه) أو للكراسي لحالها. لهذا الاختيار أرسل لنا ونحدد لك السعر.':r.tag?'السعر شامل الضريبة والتوصيل والتركيب.':'السعر تقديري، والسعر النهائي يتأكد بعد القياس والمعاينة.';
+ $('lines').innerHTML=r.lines.map(([a,b])=>`<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
+}
+function msg(){
+ const n=$('cname').value.trim(),a=$('carea').value.trim(),no=$('cnotes').value.trim();
+ const list=S.cart.length?S.cart:[{cat:S.cat,s:S.sel[S.cat]}];
+ let t='السلام عليكم، أبغا تسعيرة من الأسطورة للأثاث:\n';
+ let sum=0;
+ let open=0;
+ list.forEach((it,i)=>{const r=calc(it.cat,it.s);if(r.total==null)open++;else sum+=r.total;t+=`\n${i+1}) ${CATS[it.cat].name}: ${desc(r)}\n   السعر التقديري: ${pr(r)}`});
+ t+=`\n\nالإجمالي التقديري: ${fmt(sum)} ريال`+(open?' + قطع سعرها بالتواصل':'');
+ if(n)t+=`\nالاسم: ${n}`;if(a)t+=`\nالحي: ${a}`;if(no)t+=`\nملاحظات: ${no}`;
+ if(pics.length){const k=pics.length;t+=`\nعندي ${k===1?'صورة':k===2?'صورتين':k<11?k+' صور':k+' صورة'} بأرسلها في المحادثة.`}
+ return t;
+}
+function renderCart(){
+ let sum=0,open=0;
+ $('items').innerHTML=S.cart.length?S.cart.map((it,i)=>{const r=calc(it.cat,it.s);if(r.total==null)open++;else sum+=r.total;
+  return`<li><div><b>${CATS[it.cat].name}</b><small>${esc(desc(r))}</small></div><span class="p">${pr(r)}</span><button class="x" type="button" data-rm="${i}" aria-label="حذف ${CATS[it.cat].name}">×</button></li>`}).join(''):'<li class="empty" style="display:block">ما أضفت شي للحين. اختر القطعة فوق واضغط «أضف للطلب».</li>';
+ $('total').textContent=fmt(sum)+(open?' +':'');
+ $('tnote').hidden=!open;
+ $('totalRow').style.display=S.cart.length?'':'none';
+ $('send').href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg());
+}
+function all(){renderCats();renderFields();renderSum();renderCart();save()}
+function save(){window.claude?.hot?.snapshot?.(()=>({cat:S.cat,sel:S.sel,cart:S.cart,f:['cname','carea','cnotes'].map(i=>$(i).value)}))}
+
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;S.cat=b.dataset.k;all()});
+$('fields').addEventListener('input',e=>{
+ const el=e.target,f=el.dataset.f;if(!f)return;const s=S.sel[S.cat];
+ if(el.type==='range'){s[f]=+el.value;$(el.id+'-o').textContent=el.value+' '+CATS[S.cat].fields.find(x=>x.id===f).unit}
+ else if(el.type==='checkbox'){const v=+el.value;s[f]=el.checked?[...s[f],v].sort():s[f].filter(x=>x!==v)}
+ else{s[f]=+el.value;
+  if(S.cat==='dset'&&f==='table'&&DINING_COSTS.tables[s.table])s.chairs=DINING_COSTS.tables[s.table].seats;
+  if((f==='type'&&S.cat==='bed')||(S.cat==='dset'&&(f==='table'||f==='buf'))){const id=el.id;renderFields();$(id)?.focus()}}
+ renderSum();renderCart();save();
+});
+let pics=[];
+const drawPics=()=>{$('thumbs').innerHTML=pics.map((u,i)=>`<div><img src="${u.url}" alt="صورة ${i+1}"><button type="button" data-px="${i}" aria-label="حذف الصورة ${i+1}">×</button></div>`).join('');$('phint').hidden=!pics.length;renderCart()};
+$('cphotos').addEventListener('change',e=>{for(const f of e.target.files)if(f.type.startsWith('image/'))pics.push({url:URL.createObjectURL(f)});e.target.value='';drawPics()});
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-px]');if(!b)return;URL.revokeObjectURL(pics[+b.dataset.px].url);pics.splice(+b.dataset.px,1);drawPics()});
+$('send').addEventListener('click',()=>{if(pics.length)$('toast').textContent=`لا تنسى: أرفق الصور (${pics.length}) في محادثة واتساب بعد ما تنفتح.`});
+const add=()=>{S.cart.push({cat:S.cat,s:JSON.parse(JSON.stringify(S.sel[S.cat]))});renderCart();save();
+ $('toast').textContent='انضافت «'+CATS[S.cat].name+'» لطلبك.';$('order').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+$('add').addEventListener('click',add);$('badd').addEventListener('click',add);
+$('items').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;S.cart.splice(+b.dataset.rm,1);renderCart();save()});
+['cname','carea','cnotes'].forEach(i=>$(i).addEventListener('input',()=>{renderCart();save()}));
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(msg());$('toast').textContent='تم نسخ الطلب، الصقه في واتساب على 0500159065.'}catch{$('toast').textContent='ما قدرنا ننسخ، استخدم زر واتساب.'}});
+addEventListener('claude:export',e=>e.detail.setRows('#items',S.cart.map(it=>{const r=calc(it.cat,it.s);return{'القطعة':CATS[it.cat].name,'التفاصيل':desc(r),'السعر التقديري':pr(r)}})));
+
+if(PHOTOS.hero)$('heroPic').innerHTML=`<img src="${PHOTOS.hero}" alt="من شغل الأسطورة للأثاث">`;
+const start=d=>{if(d&&d.sel){const f=fresh();for(const k in f)Object.assign(f[k],d.sel[k]||{});S={cat:CATS[d.cat]?d.cat:'bed',sel:f,cart:Array.isArray(d.cart)?d.cart.filter(x=>CATS[x.cat]):[]};(d.f||[]).forEach((v,k)=>{$(['cname','carea','cnotes'][k]).value=v||''})}all()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
